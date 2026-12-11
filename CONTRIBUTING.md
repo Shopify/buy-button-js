@@ -26,9 +26,10 @@ project (and potentially save yourself some time!).
 5. Merge the PR into `main`. The release workflow will automatically create a release PR titled `[ci] release`.
 6. Review the release PR — verify the version bump and `CHANGELOG.md` are correct.
 7. Merge the release PR. The release workflow will automatically publish the new version to npm and create a GitHub release.
-8. Deploy via [Shipit](https://shipit.shopify.io/shopify/buy-button-js/production) to publish the new version to Shopify's CDN. Press "Deploy", read and tick off the checkbox, then create and monitor the deploy.
+8. In [Shipit](https://shipit.shopify.io/shopify/buy-button-js/production), deploy the commit where the release PR merged into `main`, not the earlier fix commit. Press "Deploy", read and tick off the checkbox, then create and monitor the deploy.
 9. (Optional) If you want this new version to immediately take effect on `https://sdks.shopifycdn.com/buy-button/latest/buybutton.js`, you can purge the CDN cache via [Infra Central](https://infra-central.shopify.io/edge/purges):
     - Press "New Purge" → choose "Url" → paste `https://sdks.shopifycdn.com/buy-button/latest/buybutton.js` → press "Create purge"
+10. Run `npm view @shopify/buy-button-js@latest version`. Check that the `latest` CDN URL above serves the same bundle as `https://sdks.shopifycdn.com/buy-button/<version>/buybutton.js`, using the version from npm. If `latest` is still cached, recheck after the cache expires or you purge it.
 
 ### Non-release changes
 
