@@ -1,0 +1,46 @@
+[
+  {
+    "version": 1,
+    "slug": "buy-button-js-unescaped-template",
+    "description": "Mustache triple-brace tags in the default templates: they write HTML or CSS without escaping, so each value must come from the library itself or from the merchant.",
+    "noiseTier": "normal",
+    "filePatterns": ["src/templates/*.js"],
+    "patterns": [
+      {
+        "source": "\\{\\{\\{\\s*[A-Za-z_.]+\\s*\\}\\}\\}",
+        "flags": "m",
+        "label": "Mustache triple-brace (unescaped) tag"
+      }
+    ],
+    "examples": [
+      "  description: '<div class=\"{{data.classes.product.description}}\" data-element=\"product.description\">{{{data.descriptionHtml}}}</div>',",
+      "                            '{{property}}: {{{value}}};' +"
+    ],
+    "closesSurfaceIds": ["unescaped-template-output"]
+  },
+  {
+    "version": 1,
+    "slug": "buy-button-js-checkout-navigation",
+    "description": "Navigation to checkout and to the Online Store: the URL must come from the Storefront API response, never from page input or a message.",
+    "noiseTier": "normal",
+    "filePatterns": ["src/components/*.js"],
+    "patterns": [
+      {
+        "source": "window\\.open\\(",
+        "flags": "m",
+        "label": "popup or new tab navigation"
+      },
+      {
+        "source": "(?:window|checkoutWindow)\\.location\\s*=",
+        "flags": "m",
+        "label": "same-window or popup location assignment"
+      }
+    ],
+    "examples": [
+      "      window.open(url, 'checkout', this.params);",
+      "      window.location = url;",
+      "        checkoutWindow.location = checkout.webUrl;"
+    ],
+    "closesSurfaceIds": ["checkout-navigation"]
+  }
+]
