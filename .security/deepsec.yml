@@ -1,0 +1,22 @@
+# deepsec security review of this repository: devx deepsec run (see devx deepsec help).
+# Context for the model: .security/deepsec/buy-button-js.md.
+projects:
+  buy-button-js:
+    title: "BuyButton.js (embeddable storefront library) security review"
+    priority:
+      - src/ui.js
+      - src/utils/checkout-window.js
+      - src/components/
+      - src/templates/
+      - src/view.js
+      - src/iframe.js
+      - .github/workflows/
+      - shipit.production.yml
+      - script/deploy.js
+    # deepsec already skips node_modules/, tests/, test/, *.test.*, *.spec.* and *.md; these are
+    # the rest.
+    ignore:
+      - "index.html" # local development page for `pnpm run start`
+      - "test-manual/**" # local manual browser test page
+      - "src/types/**" # TypeScript type declarations, no runtime code
+      - "docs/_sass/**" # vendored Sass for the documentation site
