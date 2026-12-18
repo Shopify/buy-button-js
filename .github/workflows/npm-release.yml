@@ -78,3 +78,25 @@ jobs:
           # Empty NPM_TOKEN forces npm to fall through to OIDC token exchange.
           NPM_TOKEN: ''
           NPM_CONFIG_PROVENANCE: true
+
+      # Changesets replaces the PR body on updates, so add the reminder after it writes the release notes.
+      - name: Add CDN deploy reminder to release PR
+        if: steps.changesets.outputs.pullRequestNumber != ''
+        env:
+          GH_TOKEN: ${{ secrets.SHOPIFY_GH_ACCESS_TOKEN }}
+          RELEASE_PR_NUMBER: ${{ steps.changesets.outputs.pullRequestNumber }}
+        shell: bash
+        run: |
+          reminder='> [!WARNING]
+          > Merging publishes to npm only. After you have merged this release PR, deploy the merged release commit (not the fix commit) in Shipit, then verify CDN `latest` matches npm.
+          >
+          > [Release and CDN deploy guide](https://github.com/Shopify/buy-button-js/blob/main/CONTRIBUTING.md#publishing-a-new-version)'
+          endpoint="repos/$GITHUB_REPOSITORY/pulls/$RELEASE_PR_NUMBER"
+          payload=$(gh api "$endpoint" | jq --arg reminder "$reminder" '
+            (.body // "") as $body
+            | select($body | contains($reminder) | not)
+            | {body: ($reminder + "\n\n" + $body)}
+          ')
+          if [[ -n "$payload" ]]; then
+            printf '%s' "$payload" | gh api "$endpoint" --method PATCH --input - --silent
+          fi

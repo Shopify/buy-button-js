@@ -56,6 +56,10 @@ open http://localhost:8080/test-manual/
 
 See [`test-manual/README.md`](./test-manual/README.md) for details.
 
+## Release / CDN deploy
+
+[Release and CDN deploy guide](./CONTRIBUTING.md#publishing-a-new-version)
+
 ## Documentation
 
 Docs are a Jekyll site in `/docs`, published at <https://shopify.github.io/buy-button-js/>.
