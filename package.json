@@ -116,5 +116,13 @@
     "sass": "1.69.0",
     "shopify-buy": "3.0.7",
     "uglify-js": "3.16.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "express@4.15.4>qs": "6.17.2",
+      "request@2.74.0>qs": "6.17.2",
+      "request@2.78.0>qs": "6.17.2",
+      "union@0.4.6>qs": "6.17.2"
+    }
   }
 }
